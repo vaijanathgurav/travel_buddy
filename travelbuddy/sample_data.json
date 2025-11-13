@@ -1,0 +1,112 @@
+[
+  {
+    "model": "accounts.user",
+    "pk": "11111111-1111-1111-1111-111111111111",
+    "fields": {
+      "password": "pbkdf2_sha256$870000$demo$B21fKK2upk3wd2bO9YCDN909CVw98ZFtuA6oBRXc5Ww=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "Sofia",
+      "last_name": "Akari",
+      "email": "sofia@example.com",
+      "gender": "female",
+      "date_of_birth": "1993-05-12",
+      "bio": "UX designer who chases cherry blossoms worldwide.",
+      "home_location": "Lisbon, Portugal",
+      "preferred_travel_styles": ["foodie", "culture"],
+      "interests": ["food", "art", "nightlife"],
+      "travel_budget_min": "800.00",
+      "travel_budget_max": "1500.00",
+      "is_staff": false,
+      "is_active": true,
+      "is_verified": true,
+      "verification_level": 1,
+      "role": "traveler",
+      "average_rating": "4.70",
+      "rating_count": 8,
+      "profile_complete": true,
+      "created_at": "2025-11-10T10:00:00Z",
+      "updated_at": "2025-11-11T15:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": "22222222-2222-2222-2222-222222222222",
+    "fields": {
+      "password": "pbkdf2_sha256$870000$demo$B21fKK2upk3wd2bO9YCDN909CVw98ZFtuA6oBRXc5Ww=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "Arjun",
+      "last_name": "Patel",
+      "email": "arjun@example.com",
+      "gender": "male",
+      "date_of_birth": "1990-02-03",
+      "bio": "Adventure photographer and hiking guide.",
+      "home_location": "Vancouver, Canada",
+      "preferred_travel_styles": ["adventure", "outdoors"],
+      "interests": ["hiking", "photography", "wellness"],
+      "travel_budget_min": "1200.00",
+      "travel_budget_max": "2400.00",
+      "is_staff": false,
+      "is_active": true,
+      "is_verified": true,
+      "verification_level": 1,
+      "role": "traveler",
+      "average_rating": "4.90",
+      "rating_count": 12,
+      "profile_complete": true,
+      "created_at": "2025-11-10T10:05:00Z",
+      "updated_at": "2025-11-11T16:00:00Z"
+    }
+  },
+  {
+    "model": "trips.trip",
+    "pk": "33333333-3333-3333-3333-333333333333",
+    "fields": {
+      "owner": "11111111-1111-1111-1111-111111111111",
+      "title": "Cherry Blossom Escape",
+      "destination": "Tokyo, Japan",
+      "start_date": "2026-03-30",
+      "end_date": "2026-04-06",
+      "budget_min": "900.00",
+      "budget_max": "1500.00",
+      "currency": "USD",
+      "interests": ["foodie", "culture"],
+      "description": "Seven-day itinerary across Tokyo, Kyoto day trip, and Fuji excursion.",
+      "status": "open",
+      "max_travelers": 4,
+      "is_public": true,
+      "created_at": "2025-11-12T11:00:00Z",
+      "updated_at": "2025-11-12T11:00:00Z"
+    }
+  },
+  {
+    "model": "groups.travelgroup",
+    "pk": "44444444-4444-4444-4444-444444444444",
+    "fields": {
+      "trip": "33333333-3333-3333-3333-333333333333",
+      "owner": "11111111-1111-1111-1111-111111111111",
+      "name": "Tokyo Foodies",
+      "description": "Coordinating cherry blossom season culinary adventures.",
+      "visibility": "public",
+      "join_policy": "approval",
+      "max_members": 10,
+      "created_at": "2025-11-12T11:05:00Z",
+      "updated_at": "2025-11-12T11:05:00Z"
+    }
+  },
+  {
+    "model": "groups.groupmembership",
+    "pk": "55555555-5555-5555-5555-555555555555",
+    "fields": {
+      "group": "44444444-4444-4444-4444-444444444444",
+      "user": "22222222-2222-2222-2222-222222222222",
+      "role": "member",
+      "status": "active",
+      "joined_at": "2025-11-12T12:00:00Z",
+      "created_at": "2025-11-12T12:00:00Z",
+      "updated_at": "2025-11-12T12:00:00Z"
+    }
+  }
+]
+

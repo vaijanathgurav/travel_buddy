@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="api-base-url" content="http://localhost:8000/api" />
+    <title>Travel Buddy</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__overlay"></div>
+      <nav class="navbar">
+        <span class="logo">Travel Buddy</span>
+        <div class="nav-actions">
+          <button class="btn btn-outline" data-view="login">Log in</button>
+          <button class="btn btn-primary" data-view="register">Join now</button>
+        </div>
+      </nav>
+      <div class="hero__content">
+        <h1>Find your perfect travel companions.</h1>
+        <p>
+          Plan adventures together, split costs, and stay safe with verified travel buddies.
+        </p>
+        <div class="hero__cta">
+          <button class="btn btn-primary" data-view="discover">Discover trips</button>
+          <button class="btn btn-outline" data-view="post-trip">Post a trip</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="feature-overview">
+        <h2>Why Travel Buddy?</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Smart matching</h3>
+            <p>Filter trips by destination, dates, shared interests, and budget to find ideal companions.</p>
+          </article>
+          <article class="card">
+            <h3>Verified profiles</h3>
+            <p>Travel with confidence thanks to OTP-verified users, ratings, and admin moderation.</p>
+          </article>
+          <article class="card">
+            <h3>Real-time chat</h3>
+            <p>Coordinate plans instantly using group and direct messaging with read receipts.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="trip-search">
+        <div class="section-header">
+          <h2>Explore upcoming trips</h2>
+          <form id="trip-filter-form" class="filters">
+            <input type="text" id="filter-destination" placeholder="Destination" />
+            <input type="date" id="filter-start-date" />
+            <input type="number" id="filter-budget" placeholder="Max budget" />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+        </div>
+        <div id="trip-results" class="trip-results"></div>
+      </section>
+
+      <section class="section" id="group-chat-demo">
+        <div class="chat-container">
+          <aside>
+            <h3>Groups</h3>
+            <ul id="group-list"></ul>
+          </aside>
+          <div class="chat-panel">
+            <header>
+              <h3 id="chat-title">Select a group</h3>
+            </header>
+            <div id="chat-log" class="chat-log"></div>
+            <form id="chat-form" class="chat-form">
+              <input type="text" id="chat-input" placeholder="Send a message..." disabled />
+              <button type="submit" class="btn btn-primary" disabled>Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>Travel Buddy</strong>
+        <p>Safe, social, affordable journeys together.</p>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <a href="mailto:support@travelbuddy.app">support@travelbuddy.app</a>
+      </div>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
+

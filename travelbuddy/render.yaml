@@ -1,0 +1,59 @@
+services:
+  - type: web
+    name: travelbuddy-api
+    env: python
+    buildCommand: pip install -r requirements.txt && python manage.py migrate && python manage.py collectstatic --noinput
+    startCommand: gunicorn travelbuddy.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: False
+      - key: DJANGO_ENV
+        value: production
+      - key: DJANGO_ALLOWED_HOSTS
+        fromService:
+          type: web
+          name: travelbuddy-api
+          property: host
+      - key: MYSQL_DATABASE
+        fromDatabase:
+          name: travelbuddy-db
+          property: database
+      - key: MYSQL_USER
+        fromDatabase:
+          name: travelbuddy-db
+          property: user
+      - key: MYSQL_PASSWORD
+        fromDatabase:
+          name: travelbuddy-db
+          property: password
+      - key: MYSQL_HOST
+        fromDatabase:
+          name: travelbuddy-db
+          property: host
+      - key: MYSQL_PORT
+        fromDatabase:
+          name: travelbuddy-db
+          property: port
+      - key: REDIS_HOST
+        fromService:
+          type: redis
+          name: travelbuddy-redis
+          property: host
+      - key: REDIS_PORT
+        fromService:
+          type: redis
+          name: travelbuddy-redis
+          property: port
+
+databases:
+  - name: travelbuddy-db
+    databaseName: travelbuddy
+    user: travelbuddy
+    plan: free
+
+services:
+  - type: redis
+    name: travelbuddy-redis
+    plan: free
